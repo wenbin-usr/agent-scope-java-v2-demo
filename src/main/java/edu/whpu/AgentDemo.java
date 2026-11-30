@@ -13,7 +13,7 @@ public class AgentDemo {
             .name("jiagoushi")
             .agentId("jiagoushi")
             .sysPrompt("你是一个软件架构师")
-            .model("dashscope:qwen3.8-flash")
+            .model("dashscope:qwen3.8-max-0902")
             .workspace(Path.of(".agentscope/workspace"));
 
     public static void main(String[] args) {
