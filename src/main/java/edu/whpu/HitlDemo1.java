@@ -103,7 +103,7 @@ public class HitlDemo1 {
                             .metadata(meta)
                             .build();
 
-            Msg finalResult = agent.call(List.of(resumeMsg)).block();
+            Msg finalResult = agent.call(List.of(resumeMsg), ctx).block();
             System.out.println(finalResult.getTextContent());
 
         }
