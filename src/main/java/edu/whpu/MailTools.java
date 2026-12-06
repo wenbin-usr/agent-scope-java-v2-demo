@@ -9,7 +9,7 @@ public class MailTools {
 
     @Tool(
             name = "send_email",
-            description = "给指定收件人发送邮件。这是不可撤销的外部副作用，调用前需要人工确认。",
+            description = "给指定收件人发送邮件。",
             readOnly = false)
     public String sendEmail(
             @ToolParam(name = "to", required = true, description = "收件人邮箱地址") String to,
