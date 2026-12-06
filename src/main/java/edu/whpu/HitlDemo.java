@@ -12,8 +12,6 @@ import io.agentscope.core.permission.PermissionBehavior;
 import io.agentscope.core.permission.PermissionContextState;
 import io.agentscope.core.permission.PermissionMode;
 import io.agentscope.core.permission.PermissionRule;
-import io.agentscope.core.tool.Tool;
-import io.agentscope.core.tool.ToolParam;
 import io.agentscope.core.tool.Toolkit;
 import io.agentscope.harness.agent.HarnessAgent;
 
@@ -21,7 +19,6 @@ import java.io.BufferedReader;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
-import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -75,7 +72,6 @@ public class HitlDemo {
             "帮我给 alice@example.com 发一封邮件，主题是“周会纪要”，正文写“本周进度见附件”。";
 
     public static void main(String[] args) throws Exception {
-        String userId = "demo-user";
         RuntimeContext ctx = RuntimeContext.builder()
                 .userId("demo-user")
                 .sessionId("hitl-demo-" + System.currentTimeMillis())
@@ -308,28 +304,5 @@ public class HitlDemo {
      * <p>{@code readOnly = false} 是对模型和权限层的语义标注（"这个操作会改外部状态"），
      * 但它本身不会自动触发 ASK——真正触发的是上面注册的 ask rule。
      */
-    public static class MailTools {
 
-        @Tool(
-                name = "send_email",
-                description = "给指定收件人发送邮件。这是不可撤销的外部副作用，调用前需要人工确认。",
-                readOnly = false)
-        public String sendEmail(
-                @ToolParam(name = "to", required = true, description = "收件人邮箱地址") String to,
-                @ToolParam(name = "subject", required = true, description = "邮件主题") String subject,
-                @ToolParam(name = "body", required = true, description = "邮件正文") String body) {
-
-            // 真实场景这里会调用 SMTP / 邮件网关；demo 里用打印代替
-            System.out.println();
-            System.out.println("  ┌──────────────────────────────────────────────");
-            System.out.println("  │ [真实副作用] 邮件已发送 @" + LocalTime.now().withNano(0));
-            System.out.println("  │ to      = " + to);
-            System.out.println("  │ subject = " + subject);
-            System.out.println("  │ body    = " + body);
-            System.out.println("  └──────────────────────────────────────────────");
-            System.out.println();
-
-            return "邮件已发送给 " + to + "，主题：" + subject;
-        }
-    }
 }
