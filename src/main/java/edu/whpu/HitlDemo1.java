@@ -1,6 +1,7 @@
 package edu.whpu;
 
 import io.agentscope.core.agent.RuntimeContext;
+import io.agentscope.core.event.ConfirmResult;
 import io.agentscope.core.message.*;
 import io.agentscope.core.permission.PermissionBehavior;
 import io.agentscope.core.permission.PermissionContextState;
@@ -9,11 +10,18 @@ import io.agentscope.core.permission.PermissionRule;
 import io.agentscope.core.tool.Toolkit;
 import io.agentscope.harness.agent.HarnessAgent;
 
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 public class HitlDemo1 {
-    public static void main(String[] args) {
+    public static void main(String[] args) throws IOException {
         Toolkit toolkit = new Toolkit();
         toolkit.registerTool(new MailTools());
 
@@ -57,7 +65,46 @@ public class HitlDemo1 {
                             .filter(t -> t.getState() == ToolCallState.ASKING)
                             .toList();
 
-            askingTools.forEach(t -> System.out.println("Pending: " + t.getName() + " " + t.getInput()));
+            String tools = askingTools.stream()
+                    .map(ToolUseBlock::getName)
+                    .collect(Collectors.joining(", "));
+            System.out.println("=== 需要你确认 ===");
+            System.out.println("Agent 想执行: " + tools);
+            System.out.print("批准执行？[y/N] ");
+
+            BufferedReader reader = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
+            String line = reader.readLine();
+            boolean approved = line != null && (line.trim().equalsIgnoreCase("y")
+                    || line.trim().equalsIgnoreCase("yes")
+                    || line.trim().equals("是"));
+            String reason = "";
+            if (approved) {
+                reason = "批准执行";
+            } else {
+                reason = "不批准";
+            }
+
+            String finalReason = reason;
+            List<ConfirmResult> confirmResults = askingTools.stream()
+                    .map(call -> new ConfirmResult(
+                            approved,
+                            call,
+                            List.of(),                 // 可选：顺手写入 allow/deny 规则
+                            finalReason))
+                    .toList();
+
+            Map<String, Object> meta = new HashMap<>();
+            meta.put(Msg.METADATA_CONFIRM_RESULTS, confirmResults);
+            Msg resumeMsg =
+                    Msg.builder()
+                            .name("user")
+                            .role(MsgRole.USER)
+                            .textContent(approved ? "approved" : "denied")
+                            .metadata(meta)
+                            .build();
+
+            Msg finalResult = agent.call(List.of(resumeMsg)).block();
+            System.out.println(finalResult.getTextContent());
 
         }
 
