@@ -1,5 +1,6 @@
 package edu.whpu;
 
+import edu.whpu.tools.WeatherTools;
 import io.agentscope.core.agent.RuntimeContext;
 import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.UserMessage;

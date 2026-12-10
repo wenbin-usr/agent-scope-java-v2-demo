@@ -1,5 +1,6 @@
 package edu.whpu;
 
+import edu.whpu.tools.MailTools;
 import io.agentscope.core.agent.RuntimeContext;
 import io.agentscope.core.event.ConfirmResult;
 import io.agentscope.core.message.*;

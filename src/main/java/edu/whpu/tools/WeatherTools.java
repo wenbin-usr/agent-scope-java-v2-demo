@@ -1,4 +1,4 @@
-package edu.whpu;
+package edu.whpu.tools;
 
 import io.agentscope.core.tool.Tool;
 import io.agentscope.core.tool.ToolParam;

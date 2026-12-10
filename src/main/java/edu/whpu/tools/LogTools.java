@@ -1,5 +1,6 @@
-package edu.whpu;
+package edu.whpu.tools;
 
+import edu.whpu.ToolResultEvictionDemo;
 import io.agentscope.core.tool.Tool;
 import io.agentscope.core.tool.ToolParam;
 

@@ -1,5 +1,6 @@
 package edu.whpu;
 
+import edu.whpu.tools.LogTools;
 import io.agentscope.core.agent.RuntimeContext;
 import io.agentscope.core.message.ContentBlock;
 import io.agentscope.core.message.Msg;
