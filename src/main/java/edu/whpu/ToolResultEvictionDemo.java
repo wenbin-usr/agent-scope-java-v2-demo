@@ -7,8 +7,11 @@ import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.TextBlock;
 import io.agentscope.core.message.ToolResultBlock;
 import io.agentscope.core.message.UserMessage;
+import io.agentscope.core.model.Model;
 import io.agentscope.core.state.AgentState;
 import io.agentscope.core.tool.Toolkit;
+import io.agentscope.extensions.model.dashscope.DashScopeChatModel;
+import io.agentscope.extensions.model.dashscope.EndpointType;
 import io.agentscope.harness.agent.HarnessAgent;
 import io.agentscope.harness.agent.memory.compaction.ToolResultEvictionConfig;
 
@@ -41,6 +44,15 @@ public class ToolResultEvictionDemo {
 
     private static final Path WORKSPACE = Path.of(".agentscope/workspace");
 
+    private static Model qwen435Model() {
+        return DashScopeChatModel.builder()
+                .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                .modelName("qwen4-35b-a3b")          // 不带 dashscope: 前缀
+                .endpointType(EndpointType.MULTIMODAL)  // 关键这一行
+                .stream(true)
+                .build();
+    }
+
     public static void main(String[] args) throws IOException {
         Toolkit toolkit = new Toolkit();
         toolkit.registerTool(new LogTools());
@@ -65,7 +77,7 @@ public class ToolResultEvictionDemo {
                 .sysPrompt("""
                         你是日志分析助手。
                         """)
-                .model("dashscope:qwen3.7-plus")
+                .model(qwen435Model())
                 .workspace(Path.of(".agentscope/workspace"))
                 .toolkit(toolkit)
                 .toolResultEviction(evictionConfig)
