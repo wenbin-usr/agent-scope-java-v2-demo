@@ -1,4 +1,4 @@
-package edu.whpu;
+package edu.whpu.test;
 
 import io.agentscope.core.message.Msg;
 import io.agentscope.core.message.MsgRole;
